@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigua &amp; Barbuda Visa Status Demo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f7; color: #243447; }
+header { background: linear-gradient(120deg,#092e52,#174d78); color: white; text-align: center; padding: 30px 15px; }
+header h1 { margin: 0; font-size: 25px; }
+header p { font-size: 14px; }
+.container { max-width: 600px; margin: 35px auto; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 5px 20px #0002; }
+h2 { text-align: center; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input { width: 100%; padding: 14px; margin-top: 8px; border: 1px solid #ccd3dc; border-radius: 6px; font-size: 16px; }
+button { width: 100%; padding: 15px; margin-top: 22px; border: none; border-radius: 6px; background: #174d78; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:hover { background: #092e52; }
+.result { display: none; margin-top: 25px; padding: 20px; text-align: center; border-radius: 8px; }
+.approved { background: #e2f5e9; border: 2px solid #168548; color: #126b38; }
+.notfound { background: #fde8e8; border: 2px solid #c62828; color: #a31c1c; }
+.result h2 { font-size: 23px; }
+.details { text-align: left; line-height: 2; margin-top: 15px; overflow-wrap: anywhere; }
+.print-note { font-size: 12px; margin-top: 15px; font-weight: bold; }
+footer { text-align: center; font-size: 12px; color: #666; padding: 20px; }
+@media (max-width: 640px) { .container { margin: 20px 12px; padding: 20px; } }
+@media print {
+  body { background: white; }
+  header, form, footer, .print-button { display: none !important; }
+  .container { box-shadow: none; margin: 0; }
+  .result { display: block !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ANTIGUA &amp; BARBUDA</h1>
+  <p>E-VISA STATUS DEMONSTRATION PORTAL</p>
+</header>
+
+<main class="container">
+  <h2>Check Demonstration Status</h2>
+  <form id="checkForm">
+    <label for="surname">Applicant Surname</label>
+    <input type="text" id="surname" placeholder="Enter surname" required>
+
+    <label for="passport">Passport Number</label>
+    <input type="text" id="passport" placeholder="Enter sample passport number" required>
+
+    <label for="reference">Application Reference Number</label>
+    <input type="text" id="reference" placeholder="Enter reference number" required>
+
+    <button type="submit">CHECK DEMO STATUS</button>
+  </form>
+
+  <div id="result" class="result" aria-live="polite"></div>
+
+  <button id="printButton" class="print-button" type="button"
+          onclick="window.print()" style="display:none;">
+    PRINT DEMONSTRATION
+  </button>
+</main>
+
+<footer>
+  Independent educational demonstration.<br>
+  Not affiliated with the Government of Antigua and Barbuda.
+  Not valid for travel or immigration purposes.
+</footer>
+
+<script>
+document.getElementById("checkForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const surname = document.getElementById("surname").value.trim();
+  const passport = document.getElementById("passport").value.trim();
+  const reference = document.getElementById("reference").value.trim();
+  const result = document.getElementById("result");
+  const printButton = document.getElementById("printButton");
+
+  result.style.display = "block";
+
+  if (reference.toUpperCase().endsWith("2548BD")) {
+    result.className = "result approved";
+    result.innerHTML = `
+      <h2>DEMO RESULT: APPROVED</h2>
+      <div class="details">
+        <strong>Applicant:</strong> ${escapeHTML(surname)}<br>
+        <strong>Passport:</strong> ${escapeHTML(maskPassport(passport))}<br>
+        <strong>Reference:</strong> ${escapeHTML(reference)}<br>
+        <strong>Destination:</strong> Antigua &amp; Barbuda<br>
+        <strong>Category:</strong> E-Visa Demonstration<br>
+        <strong>Status:</strong> SAMPLE APPROVED
+      </div>
+      <p class="print-note">UNOFFICIAL SAMPLE — NOT VALID FOR TRAVEL</p>
+    `;
+    printButton.style.display = "block";
+  } else {
+    result.className = "result notfound";
+    result.innerHTML = `
+      <h2>NO DEMO RECORD FOUND</h2>
+      <p>No matching demonstration record was found.</p>
+      <p>Please check your sample reference number.</p>
+      <p class="print-note">This is an educational demo, not an immigration status check.</p>
+    `;
+    printButton.style.display = "none";
+  }
+});
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function maskPassport(value) {
+  return "XXXX" + value.slice(-3);
+}
+</script>
+</body>
+</html>
